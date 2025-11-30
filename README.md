@@ -1,98 +1,75 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# NestJS Start Template
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Template opinado para iniciar projetos NestJS com o mínimo necessário de tooling: Biome para formatação e lint, Husky para ganchos de commit e Commitlint para padronizar mensagens. A ideia é clonar, renomear, começar a codar e manter um baseline consistente em qualquer novo serviço.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## Principais recursos
 
-## Description
+- ✅ **NestJS 11 + TypeScript** já configurado com `tsconfig-paths` e suporte a testes com Jest.
+- ✅ **Biome 2.3.8** substitui ESLint/Prettier padrão: `npm run check` formata e corrige a base inteira.
+- ✅ **Husky** com gancho `pre-commit` (roda `npm run check`) e `commit-msg` (executa o Commitlint).
+- ✅ **Commitlint** usando `@commitlint/config-conventional` para manter histórico limpo.
+- ✅ Estrutura mínima (`src/`, `test/`) pronta para ser adaptada a qualquer microserviço ou API.
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## Requisitos
 
-## Project setup
+- Node.js 20+ (recomendado 22 LTS para alinhar com as tipagens usadas).
+- npm (instalado com o Node).
 
-```bash
-$ npm install
+## Como usar este template
+
+1. Crie um novo repositório a partir deste diretório (clone ou use a opção *Use this template* do GitHub).
+2. Atualize `package.json` (nome, descrição, author e license) e as informações de repositório remoto.
+3. Instale as dependências:
+   ```bash
+   npm install
+   ```
+4. Inicie o servidor em modo observação:
+   ```bash
+   npm run start:dev
+   ```
+5. Ajuste o domínio de negócio em `src/` conforme a necessidade do projeto.
+
+## Scripts disponíveis
+
+| Script              | Descrição                                                                 |
+| ------------------- | ------------------------------------------------------------------------- |
+| `npm run start`     | Sobe a aplicação em modo desenvolvimento simples.                         |
+| `npm run start:dev` | Modo watch com reload automático.                                         |
+| `npm run start:prod`| Executa o build gerado em `dist`.                                         |
+| `npm run build`     | Compila o projeto TypeScript.                                             |
+| `npm run test`      | Executa a suíte de testes unitários (Jest).                               |
+| `npm run test:e2e`  | Executa testes end-to-end em `test/jest-e2e.json`.                        |
+| `npm run test:cov`  | Gera relatório de cobertura.                                              |
+| `npm run check`     | Comando central: roda o Biome com correções automáticas (`biome check`).  |
+
+> Dica: configure o CI da sua organização para executar `npm run check` e `npm test` antes de permitir merges.
+
+## Qualidade automatizada
+
+- **Biome** (`biome.json`) concentra formatação, lint e organization de imports. O arquivo vem com regras minimamente rígidas (sem `var`, sem `any`, sem CommonJS) para pegar problemas cedo.
+- **Husky** aciona `npm run check` no `pre-commit`, evitando que código mal formatado chegue ao repositório.
+- **Commitlint** é disparado via `commit-msg` e impede mensagens fora do padrão convencional (`feat:`, `fix:`, etc.). Configure o template do seu editor para facilitar.
+
+## Estrutura básica
+
+```
+src/
+ ├─ app.controller.ts   # Controller de exemplo
+ ├─ app.service.ts      # Camada de serviço simples
+ └─ main.ts             # Bootstrap NestJS
+test/
+ └─ app.e2e-spec.ts     # Esqueleto para testes e2e
 ```
 
-## Compile and run the project
+Sinta-se livre para remover a lógica exemplar e substituir pelo domínio real assim que iniciar o projeto.
 
-```bash
-# development
-$ npm run start
+## Próximos passos sugeridos
 
-# watch mode
-$ npm run start:dev
+- Definir variáveis de ambiente (`.env`) e configurar `ConfigModule`.
+- Ajustar o `Dockerfile`/`docker-compose` (se necessário).
+- Adicionar pipelines de CI.
+- Escolher uma licença (o projeto está como `UNLICENSED` por padrão).
 
-# production mode
-$ npm run start:prod
-```
+## Licença
 
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Este template é distribuído como **UNLICENSED**. Atualize o campo `license` em `package.json` conforme a política da sua organização antes de publicar.
